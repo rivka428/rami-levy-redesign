@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>חלופת עיצוב א' — רמי לוי Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rl-blue: #0072CE;
+      --rl-blue-dark: #004E8C;
+      --rl-blue-soft: #EBF5FF;
+      --rl-red: #E11D48;
+      --bg-page: #F3F6FA;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    /* הדר האתר */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: white;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--rl-blue);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      width: 30px;
+      height: 30px;
+      background: var(--rl-blue);
+      color: white;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 540px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 99px;
+      padding: 4px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 6px 0;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .search-box input:focus {
+      outline: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      padding: 8px 14px;
+      border-radius: 99px;
+      border: 1.5px solid var(--rl-blue);
+      background: var(--rl-blue-soft);
+      color: var(--rl-blue-dark);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* כפתור עגלה מוסתרת בהדר ותפריט נפתח */
+    .header-cart-wrap {
+      position: relative;
+    }
+
+    .hidden-cart-icon-btn {
+      padding: 9px 16px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, #FF6B00, #E11D48);
+      color: white;
+      border: none;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease;
+    }
+
+    .hidden-cart-icon-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .cart-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      width: 340px;
+      background: white;
+      border-radius: 16px;
+      border: 1.5px solid #BFDBFE;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .cart-dropdown.open {
+      display: block;
+    }
+
+    .cart-dropdown h3 {
+      color: var(--rl-blue-dark);
+      font-size: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #E2E8F0;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-cart-btn {
+      background: #F1F5F9;
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    .cart-items-list {
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .cart-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #E2E8F0;
+      font-size: 13px;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--rl-blue-dark);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tip-note {
+      background: #FEF3C7;
+      border: 1px solid #FCD34D;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #92400E;
+      margin: 10px 0;
+    }
+
+    .summary-row {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .pay-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 99px;
+      border: none;
+      background: linear-gradient(135deg, #FF6B00, #E11D48);
+      color: white;
+      font-weight: 800;
+      font-size: 14px;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+
+    .pay-btn:disabled {
+      background: #CBD5E1;
+      cursor: not-allowed;
+    }
+
+    /* פריסת חלופה א': תפריט קטגוריות צדי מימין + מדף מוצרים */
+    .layout-wrapper {
+      max-width: 1440px;
+      margin: 20px auto 44px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* תפריט קטגוריות צדי אנכי */
+    .side-categories-menu {
+      position: sticky;
+      top: 84px;
+      background: white;
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .side-categories-menu h4 {
+      font-size: 15px;
+      color: var(--rl-blue-dark);
+      padding: 6px 10px 10px;
+      border-bottom: 1px solid #E2E8F0;
+      margin-bottom: 6px;
+    }
+
+    .side-cat-row {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      border-bottom: 1px solid #F1F5F9;
+      cursor: pointer;
+      display: block;
+      transition: background 0.15s ease;
+    }
+
+    .side-cat-row:hover {
+      background: var(--rl-blue-soft);
+      color: var(--rl-blue-dark);
+    }
+
+    .side-cat-row.active {
+      background: var(--rl-blue);
+      color: white;
+    }
+
+    /* מדף מוצרים */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 20px;
+      color: var(--rl-blue-dark);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 20px rgba(0, 114, 206, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: #F8FAFC;
+    }
+
+    .card h5 {
+      font-size: 14.5px;
+      margin-bottom: 4px;
+    }
+
+    .card .sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .card .price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--rl-blue-dark);
+      margin-bottom: 8px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .card .add-btn {
+      width: 100%;
+      padding: 9px;
+      border-radius: 99px;
+      border: none;
+      background: var(--rl-blue);
+      color: white;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .card .add-btn:hover {
+      background: var(--rl-blue-dark);
+    }
+
+    .card .add-btn.added {
+      background: #16A34A;
+    }
+
+    @media (max-width: 1120px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .layout-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .side-categories-menu {
+        position: static;
+      }
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .header-inner {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- הדר -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo" onclick="selectCategory('הכל'); return false;">
+        <span class="logo-badge">ר</span>
+        רמי לוי <span style="font-weight:400; font-style:italic;">Online</span>
+      </a>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="חיפוש מוצר או מותג..." oninput="renderProducts()">
+      </div>
+
+      <div class="header-actions">
+        <div class="pill-btn">🚚 משלוח למחר, 10:00 עד 12:00</div>
+
+        <div class="header-cart-wrap" id="headerCartWrap">
+          <button id="hiddenCartBtn" class="hidden-cart-icon-btn" onclick="toggleCartDropdown()">
+            🛒 העגלה שלי (<span id="hdrCartCount">3</span> • <span id="hdrCartTotal" dir="ltr">37.70 ₪</span>) ▾
+          </button>
+
+          <div class="cart-dropdown" id="cartDropdown">
+            <h3>
+              <span>🛒 העגלה שלך (<span id="dropCartCount">3</span>)</span>
+              <button class="close-cart-btn" onclick="toggleCartDropdown()" aria-label="סגירת העגלה">&times;</button>
+            </h3>
+            <div class="cart-items-list" id="cartItemsList"></div>
+            <div class="tip-note" id="tipNote" style="display: none;">
+              💡 <strong>טיפ חיסכון:</strong> הוסיפי עוד 1 משקה אלפרו למימוש מבצע 2 ב-19.90 ₪!
+            </div>
+            <div class="summary-row">
+              <span>סכום ביניים:</span>
+              <span id="subtotalText" dir="ltr">37.70 ₪</span>
+            </div>
+            <div class="summary-row">
+              <span>דמי משלוח:</span>
+              <span id="deliveryText" dir="ltr">30.00 ₪</span>
+            </div>
+            <button class="pay-btn" id="payBtn" onclick="alert('מעבר לתשלום (הדגמה לחלופת עיצוב א\')')">
+              המשך לקופה • <span id="grandTotalText" dir="ltr">67.70 ₪</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- אזור התוכן הראשי — חלופה א' -->
+  <main class="layout-wrapper">
+    <!-- תפריט קטגוריות צדי מימין -->
+    <aside class="side-categories-menu" aria-label="מחלקות הסופרמרקט">
+      <h4>מחלקות הסופרמרקט</h4>
+      <button class="side-cat-row active" onclick="selectCategory('הכל', this)">כל המחלקות (<span id="allCount">18</span>)</button>
+      <button class="side-cat-row" onclick="selectCategory('מבצעים וקופונים', this)">מבצעים וקופונים</button>
+      <button class="side-cat-row" onclick="selectCategory('פירות ירקות ופיצוחים', this)">פירות ירקות ופיצוחים</button>
+      <button class="side-cat-row" onclick="selectCategory('חלב ביצים וסלטים', this)">חלב ביצים וסלטים</button>
+      <button class="side-cat-row" onclick="selectCategory('בשר עוף ודגים', this)">בשר עוף ודגים</button>
+      <button class="side-cat-row" onclick="selectCategory('משקאות ואלכוהול', this)">משקאות ואלכוהול</button>
+      <button class="side-cat-row" onclick="selectCategory('אורגני ובריאות', this)">אורגני ובריאות</button>
+      <button class="side-cat-row" onclick="selectCategory('קפוא ומצונן', this)">קפוא ומצונן</button>
+      <button class="side-cat-row" onclick="selectCategory('שימורים בישול ואפייה', this)">שימורים בישול ואפייה</button>
+      <button class="side-cat-row" onclick="selectCategory('קטניות ודגנים', this)">קטניות ודגנים</button>
+      <button class="side-cat-row" onclick="selectCategory('חטיפים ומתוקים', this)">חטיפים ומתוקים</button>
+      <button class="side-cat-row" onclick="selectCategory('אחזקת הבית ובע״ח', this)">אחזקת הבית ובע״ח</button>
+      <button class="side-cat-row" onclick="selectCategory('נייר וחד פעמי', this)">נייר וחד פעמי</button>
+      <button class="side-cat-row" onclick="selectCategory('פארם ותינוקות', this)">פארם ותינוקות</button>
+      <button class="side-cat-row" onclick="selectCategory('לחם ומאפים טריים', this)">לחם ומאפים טריים</button>
+    </aside>
+
+    <!-- מדף המוצרים -->
+    <section>
+      <div class="section-head">
+        <h2 id="shelfTitle">כל המחלקות — מוצרים מובילים</h2>
+        <span id="shelfCount" style="font-size: 13.5px; color: var(--text-muted);">מציג 18 מוצרים</span>
+      </div>
+      <div class="products-grid" id="cardsGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    const sampleProducts = [
+      { id: 101, name: "עגבניות שרי תמר מובחרות", sub: "מארז 500 גרם • תוצרת הארץ", price: 7.90, category: "פירות ירקות ופיצוחים", promo: true, img: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=400&q=80" },
+      { id: 102, name: "מלפפון בייבי טרי ופריך", sub: "מארז 600 גרם • שטוף", price: 6.90, category: "פירות ירקות ופיצוחים", promo: false, img: "https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?auto=format&fit=crop&w=400&q=80" },
+      { id: 103, name: "אבוקדו האס בשל ומוכן", sub: "מארז 4 יחידות", price: 14.90, category: "פירות ירקות ופיצוחים", promo: true, img: "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=400&q=80" },
+      { id: 201, name: "יוגורט יווני טבעי 6%", sub: "משק יעקבס • 500 גרם", price: 17.90, category: "חלב ביצים וסלטים", promo: true, img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400&q=80" },
+      { id: 202, name: "משקה שקדים בריסטה אלפרו", sub: "ללא תוספת סוכר • 1 ליטר", price: 11.90, category: "חלב ביצים וסלטים", promo: true, img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=80" },
+      { id: 203, name: "גבינה צהובה עמק פרוסות", sub: "תנובה • 400 גרם", price: 24.90, category: "חלב ביצים וסלטים", promo: true, img: "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=400&q=80" },
+      { id: 301, name: "פילה סלמון נורבגי טרי", sub: "נתח שלם • כ-800 גרם", price: 55.90, category: "בשר עוף ודגים", promo: true, img: "https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?auto=format&fit=crop&w=400&q=80" },
+      { id: 302, name: "פילה דג אמנון ללא עור", sub: "אריזה משפחתית • 1 ק״ג", price: 19.90, category: "בשר עוף ודגים", promo: true, img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=400&q=80" },
+      { id: 401, name: "שישיית מים מינרליים טבעיים", sub: "מותג רמי לוי • 6x1.5 ליטר", price: 9.90, category: "משקאות ואלכוהול", promo: true, img: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=400&q=80" },
+      { id: 501, name: "שיבולת שועל מלאה אורגנית", sub: "תבואות • 500 גרם", price: 9.90, category: "אורגני ובריאות", promo: true, img: "https://images.unsplash.com/photo-1614961233913-a5113a4a34ed?auto=format&fit=crop&w=400&q=80" },
+      { id: 601, name: "אפונה עדינה מוקפאת", sub: "מותג רמי לוי • 800 גרם", price: 8.90, category: "קפוא ומצונן", promo: true, img: "https://images.unsplash.com/photo-1587735243615-c03f25aaff15?auto=format&fit=crop&w=400&q=80" },
+      { id: 701, name: "שמן זית כתית מעולה", sub: "יד מרדכי • 750 מ״ל", price: 34.90, category: "שימורים בישול ואפייה", promo: true, img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80" },
+      { id: 801, name: "אורז בסמטי הודי ארוך", sub: "מותג רמי לוי • 1 ק״ג", price: 8.90, category: "קטניות ודגנים", promo: true, img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80" },
+      { id: 901, name: "חטיף בוטנים במבה קלאסית", sub: "אסם • מארז 8 שקיות", price: 13.90, category: "חטיפים ומתוקים", promo: true, img: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=400&q=80" },
+      { id: 1001, name: "נוזל כביסה מרוכז אביב", sub: "מותג רמי לוי • 3 ליטר", price: 19.90, category: "אחזקת הבית ובע״ח", promo: true, img: "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=400&q=80" },
+      { id: 1101, name: "נייר טואלט דו-שכבתי", sub: "מותג רמי לוי • 32 גלילים", price: 27.90, category: "נייר וחד פעמי", promo: true, img: "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&w=400&q=80" },
+      { id: 1201, name: "מגבונים לחים לתינוק", sub: "מותג רמי לוי • רביעייה", price: 9.90, category: "פארם ותינוקות", promo: true, img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=80" },
+      { id: 1301, name: "לחם כפרי פרוס מחמצת", sub: "מאפיית אנג׳ל • 750 גרם", price: 11.90, category: "לחם ומאפים טריים", promo: false, img: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=400&q=80" }
+    ];
+
+    let activeCategory = "הכל";
+    let cart = [
+      { id: 201, qty: 1 },
+      { id: 202, qty: 1 },
+      { id: 101, qty: 1 }
+    ];
+    const deliveryFee = 30.00;
+
+    function selectCategory(cat, btnEl) {
+      activeCategory = cat;
+      document.querySelectorAll(".side-cat-row").forEach(b => b.classList.remove("active"));
+      if (btnEl) {
+        btnEl.classList.add("active");
+      } else {
+        document.querySelector(".side-cat-row").classList.add("active");
+      }
+      document.getElementById("shelfTitle").textContent =
+        cat === "הכל" ? "כל המחלקות — מוצרים מובילים" : cat;
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = sampleProducts.filter(p => {
+        const matchCat = activeCategory === "הכל"
+          || (activeCategory === "מבצעים וקופונים" && p.promo)
+          || p.category === activeCategory;
+        const matchQ = p.name.toLowerCase().includes(q) || p.sub.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById("shelfCount").textContent = `מציג ${filtered.length} מוצרים`;
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; background:white; border-radius:16px; padding:40px; text-align:center;">
+          לא נמצאו מוצרים תואמים לחיפוש.
+        </div>`;
+        return;
+      }
+
+      filtered.forEach(p => {
+        grid.innerHTML += `
+          <div class="card">
+            <div>
+              <img src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/400x300/EBF5FF/0072CE?text=רמי+לוי+Online'">
+              <h5>${p.name}</h5>
+              <div class="sub">${p.sub}</div>
+            </div>
+            <div>
+              <div class="price">${p.price.toFixed(2)} ₪</div>
+              <button class="add-btn" id="add-${p.id}" onclick="addToCart(${p.id})">+ הוספה לעגלה</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id, qty: 1 });
+
+      const btn = document.getElementById(`add-${id}`);
+      if (btn) {
+        btn.classList.add("added");
+        btn.textContent = "✓ נוסף לעגלה";
+        setTimeout(() => {
+          btn.classList.remove("added");
+          btn.textContent = "+ הוספה לעגלה";
+        }, 900);
+      }
+      renderCart();
+    }
+
+    function updateQty(id, delta) {
+      const idx = cart.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById("cartItemsList");
+      listEl.innerHTML = "";
+      let totalCount = 0;
+      let subtotal = 0;
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:18px 0; font-size:13px;">העגלה ריקה כרגע.</p>`;
+      }
+
+      cart.forEach(entry => {
+        const prod = sampleProducts.find(p => p.id === entry.id);
+        if (!prod) return;
+        totalCount += entry.qty;
+        let lineTotal = prod.price * entry.qty;
+        if (prod.id === 202 && entry.qty >= 2) {
+          lineTotal = (Math.floor(entry.qty / 2) * 19.90) + ((entry.qty % 2) * prod.price);
+        }
+        subtotal += lineTotal;
+
+        listEl.innerHTML += `
+          <div class="cart-line">
+            <div style="flex:1;">
+              <div>${prod.name}</div>
+              <strong dir="ltr">${lineTotal.toFixed(2)} ₪</strong>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn" onclick="updateQty(${prod.id}, -1)">-</button>
+              <span>${entry.qty}</span>
+              <button class="qty-btn" onclick="updateQty(${prod.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      });
+
+      const alpro = cart.find(i => i.id === 202);
+      document.getElementById("tipNote").style.display = (alpro && alpro.qty === 1) ? "block" : "none";
+
+      const fee = totalCount > 0 ? deliveryFee : 0;
+      const grand = subtotal + fee;
+
+      document.getElementById("hdrCartCount").textContent = totalCount;
+      document.getElementById("dropCartCount").textContent = totalCount;
+      document.getElementById("hdrCartTotal").textContent = `${subtotal.toFixed(2)} ₪`;
+      document.getElementById("subtotalText").textContent = `${subtotal.toFixed(2)} ₪`;
+      document.getElementById("deliveryText").textContent = `${fee.toFixed(2)} ₪`;
+      document.getElementById("grandTotalText").textContent = `${grand.toFixed(2)} ₪`;
+      document.getElementById("payBtn").disabled = totalCount === 0;
+    }
+
+    function toggleCartDropdown() {
+      document.getElementById("cartDropdown").classList.toggle("open");
+    }
+
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("headerCartWrap");
+      if (!wrap.contains(e.target)) {
+        document.getElementById("cartDropdown").classList.remove("open");
+      }
+    });
+
+    document.getElementById("allCount").textContent = sampleProducts.length;
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
