@@ -1668,23 +1668,23 @@
       <div style="margin-bottom: 16px;">
         <label style="display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px;">בחרי מועד אספקה פנוי למחר (יום ב'):</label>
         <div class="slots-grid">
-          <div class="slot-card full">
-            <div>08:00 - 10:00</div>
-            <small>מלא</small>
-          </div>
-          <div class="slot-card selected" onclick="selectSlot(this, 'משלוח למחר, 10:00–12:00', 30)">
-            <div>10:00 - 12:00</div>
-            <small style="color: var(--success);">פנוי • 30 ₪</small>
-          </div>
-          <div class="slot-card" onclick="selectSlot(this, 'משלוח למחר, 16:00–18:00', 30)">
-            <div>16:00 - 18:00</div>
-            <small style="color: var(--success);">פנוי • 30 ₪</small>
-          </div>
-          <div class="slot-card" onclick="selectSlot(this, 'איסוף עצמי מחר, 11:00', 0)">
-            <div>איסוף עצמי מהסניף</div>
-            <small style="color: var(--rl-blue);">חינם • 0 ₪</small>
-          </div>
-        </div>
+       <div class="slot-card full">
+         <div dir="ltr">08:00 - 10:00</div>
+         <small>מלא</small>
+       </div>
+       <div class="slot-card selected" onclick="selectSlot(this, 'משלוח למחר, 10:00–12:00', 30)">
+         <div dir="ltr">10:00 - 12:00</div>
+         <small style="color: var(--success);">פנוי • 30 ₪</small>
+       </div>
+       <div class="slot-card" onclick="selectSlot(this, 'משלוח למחר, 16:00–18:00', 30)">
+         <div dir="ltr">16:00 - 18:00</div>
+         <small style="color: var(--success);">פנוי • 30 ₪</small>
+       </div>
+       <div class="slot-card" onclick="selectSlot(this, 'איסוף עצמי מחר, 11:00', 0)">
+         <div>איסוף עצמי מהסניף</div>
+         <small style="color: var(--rl-blue);">חינם • 0 ₪</small>
+       </div>
+     </div>
       </div>
 
       <button class="primary-pill-btn interactive-btn" style="width: 100%; padding: 13px;" onclick="confirmDeliverySlot()">
